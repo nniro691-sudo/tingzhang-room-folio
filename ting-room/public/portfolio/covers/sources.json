@@ -1,0 +1,14 @@
+[
+  {
+    "title": "霍格沃茨 · 扫帚飞行",
+    "page": "/portfolio/hogwarts/",
+    "cover": "/portfolio/covers/hogwarts.webp",
+    "note": "完整首屏截图，1440 × 810，三维场景载入后的石桥入口。"
+  },
+  {
+    "title": "平安科技 · AI 能力评估报告",
+    "page": "/portfolio/pingan-ai-assessment/",
+    "cover": "/portfolio/covers/pingan-ai-assessment.webp",
+    "note": "完整首屏截图，1440 × 810，V19 测试用户演示版。"
+  }
+]

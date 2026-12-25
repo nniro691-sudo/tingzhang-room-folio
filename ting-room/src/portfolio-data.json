@@ -236,5 +236,35 @@
     "media": "/portfolio/covers/jingpei-learning-center-v2.webp",
     "kind": "image",
     "coverSource": "https://nniro691-sudo.github.io/jingpei-learning-center/"
+  },
+  {
+    "title": "霍格沃茨 · 扫帚飞行",
+    "category": "interactive",
+    "label": "18 / Hogwarts Flight",
+    "description": "从石桥起飞，穿过礼堂和悬空藏书塔，在黑湖上空躲避巨龙。沿预设路线体验飞行，也可以切换到自由探索，调整光线，环顾城堡。",
+    "tags": [
+      "WebGL / 3D",
+      "飞行体验",
+      "自由探索"
+    ],
+    "href": "/portfolio/hogwarts/",
+    "media": "/portfolio/covers/hogwarts.webp",
+    "kind": "image",
+    "coverSource": "/portfolio/hogwarts/"
+  },
+  {
+    "title": "平安科技 · AI 能力评估报告",
+    "category": "product",
+    "label": "19 / AI Assessment",
+    "description": "为管理者设计的 AI 能力评估报告。先用一页呈现整体表现，再分项查看 AI 潜质、专业考试结果与五力模型说明。页面采用测试用户数据。",
+    "tags": [
+      "企业培训",
+      "能力评估",
+      "数据可视化"
+    ],
+    "href": "/portfolio/pingan-ai-assessment/",
+    "media": "/portfolio/covers/pingan-ai-assessment.webp",
+    "kind": "image",
+    "coverSource": "/portfolio/pingan-ai-assessment/"
   }
 ]
