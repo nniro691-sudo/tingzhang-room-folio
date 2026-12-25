@@ -9,6 +9,12 @@ grid.innerHTML = projects.map(project => {
   return `<article class="ting-project" data-category="${escape(project.category)}"><a class="project-media" href="${escape(project.href)}" target="_blank" rel="noopener noreferrer" aria-label="查看${escape(project.title)}"><span class="project-browser-bar" aria-hidden="true"><span class="project-browser-dots"><i></i><i></i><i></i></span><span class="project-browser-address">${escape(address)}</span><span class="project-browser-expand">↗</span></span><span class="project-screen">${media}</span><span class="project-open" aria-hidden="true">查看项目 ↗</span></a><div class="project-body"><p class="section-eyebrow">${escape(project.label)}</p><h2><a href="${escape(project.href)}" target="_blank" rel="noopener noreferrer">${escape(project.title)}</a></h2><p>${escape(project.description)}</p><div class="project-tags">${project.tags.map(tag => `<span>${escape(tag)}</span>`).join('')}</div></div></article>`;
 }).join('');
 
+// The archive cards exist only after the grid has been populated.
+const caseLink = document.querySelector('.senior-cases .full-case-link');
+const archiveCard = grid.querySelector('a[href$="/jingpei-learning-center/"]')?.closest('article');
+if (caseLink && archiveCard) archiveCard.querySelector('.project-body').append(caseLink.cloneNode(true));
+connectCaseLinks();
+
 document.querySelector('[data-filter="all"] span').textContent = projects.length;
 document.querySelector('#project-count').textContent = `共 ${projects.length} 个项目`;
 
@@ -58,14 +64,6 @@ document.querySelector('#copy-email').addEventListener('click', async () => {
   }
 });
 
-const readyObserver = new MutationObserver(() => {
-  if (!document.querySelector('.loading-screen')) {
-    document.body.classList.add('room-ready');
-    readyObserver.disconnect();
-  }
-});
-readyObserver.observe(document.body, {childList: true});
-
 import "./room-fusion.js";
 
 import "./room-decor.js";
@@ -76,4 +74,4 @@ import "./room-guide.js";
 
 import "./professional-story.js";
 
-import "./experience-entry.js";
+import { connectCaseLinks } from "./experience-entry.js";

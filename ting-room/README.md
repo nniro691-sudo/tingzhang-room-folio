@@ -1,52 +1,21 @@
-# TING ZHANG — Room Folio
+# Ting’s Studio · 张婷的设计空间
 
-本地复刻参考：https://www.sooahs-room-folio.com/
+[公开网站](https://nniro691-sudo.github.io/tingzhang-room-folio/) · [原始房间设计参考](https://www.sooahs-room-folio.com/)
 
-## 运行
+## 本地开发与发布
 
-```sh
-cd ting-room
-npm install
-npm run dev -- --host 0.0.0.0 --port 4187
-```
+在 `ting-room` 目录执行 `npm ci` 和 `npm run dev`。需要静态预览时，运行 `npm run build` 和 `npm run preview`。通过 HTTP 访问页面，独立作品中的资源也通过相对地址加载。
 
-打开 http://localhost:4187/ 。生产构建使用 `npm run build`，静态文件位于 `dist/client/`。
+- `npm run build` 生成 `dist/client` 和 Sites 所需的服务文件。
+- `npm run test:sites` 检查静态资源服务和构建产物。
+- `npm run build:pages` 为 GitHub Pages 添加仓库路径前缀。推送至 main 后由 `.github/workflows/deploy-pages.yml` 自动发布。
 
-## 交互
+## 首页和作品
 
-- Enter 带背景音乐进入；Enter without Sound 静音进入。
-- 鼠标左键拖动旋转，右键拖动平移，滚轮缩放；移动端使用一根或两根手指。
-- 点击木牌打开 My Work / About / Contact。
-- 点击钢琴琴键发声；点击装饰物触发原有动画。
-- 右上角控制声音和昼夜模式。
+场景加载完成后自动进入，默认静音。拖动或触摸旋转视角，使用滚轮或双指缩放。木牌和底部导航可打开作品、个人介绍、生活与 IP、简历和联系方式。右上角可切换音效和昼夜模式。
 
-## 文件
-
-- `index.html`：页面文案、弹窗、姓名标识、联系链接。
-- `public/assets/index-960pW9w5.js`：原站公开浏览器运行包，本地适配姓名标牌、入场欢迎文案及 UI 点击事件隔离。
-- `public/assets/index-CGTyUClS.css`：原站字体、布局、弹窗及主题样式。
-- `public/models/`、`public/textures/`、`public/audio/`：独立运行所需的本地素材。
-- `evidence/` 与 `design-qa.md`：视觉和交互验证记录。
-
-
-## Personal content
-
-Personalized from the supplied 2026 portfolio: Ting Zhang, 15 years of experience, four career entries, education, design capabilities, AI workflow and 11 projects.
-
-- src/portfolio-data.json: projects and their original destinations.
-- src/portfolio.js and src/portfolio.css: filtering, cards, copy-email, accessibility and Chinese layout.
-- index.html: biography, career, contact, metadata and room entry.
-- public/portfolio/: early work, brand portfolio, two intranet demos and required assets. No application drafts are public.
-- public/portfolio/previews/: compressed visual preview clips from the supplied personal website; these are visual previews, not live project screenshots.
-
-Current contact: tingzhang1119@gmail.com / 13810004552. Latest site takes precedence over historical archives. Room social click destinations now point to Ting's projects and email. Room and music credits remain under About.
-
-## Project covers
-
-My Work now uses 11 unique project-specific images. Nine covers are screenshots of the linked live/local pages; brand and archive covers use their original project artwork. The IELTS cover shows its public password gate until the owner provides access. Screenshot sources are recorded in `public/portfolio/covers/sources.json`. Shared video previews have been removed from the cards.
-
-## GitHub Pages
-
-Public site: https://nniro691-sudo.github.io/tingzhang-room-folio/
-
-Pushes to main run `.github/workflows/deploy-pages.yml`. `npm run build:pages` prepares the static site for the repository subpath while leaving the normal local/Sites build unchanged.
+- `index.html` 提供首屏、基本信息和弹窗结构。界面逻辑和样式在 `src/`。
+- `public/assets/index-960pW9w5.js` 是适配后的房间运行包。保留模型和原始日夜纹理，夜景在切换时加载。
+- `scripts/prepare-room-cache.mjs` 根据模型与四张日景纹理生成校验清单和缓存版本。`public/assets/room-loader.js` 读取已验证的缓存并按需下载，成功解码后逐项保存。更新资源后需重新构建。
+- `src/portfolio-data.json` 维护作品链接与封面。全屏截图在浏览器框内等比显示。精培完整案例在站内弹窗中按需打开。
+- `public/portfolio/` 存放早期作品、品牌档案、内网演示、精培案例、霍格沃茨和使用测试数据的平安科技报告。更新独立项目时保留各自目录中的相对路径和依赖文件。

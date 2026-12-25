@@ -1,12 +1,7 @@
 import projects from './portfolio-data.json';
 import './professional-story.css';
 
-const invitation=document.querySelector('.room-invitation');
-invitation.querySelector('h1').innerHTML='让复杂业务，<br>变成清晰体验。';
-invitation.querySelector('p').innerHTML='15 年设计经验 · 产品 / 视觉 / AI<br>从业务理解，到方案落地。';
 const about=document.querySelector('.professional-world');
-const profile=about.querySelector('.profile-summary');
-profile.textContent='15 年产品与视觉设计经验，专注企业 SaaS、复杂业务体验与设计系统。连接业务目标、用户任务和品牌表达，让设计从方案走向可交付的产品。';
 const cases=[
  {title:'企培官网搭建',type:'企业业务 / 官网体验',headline:'把产品能力，组织成客户看得懂的路径。',question:'企业官网既要说明产品，也要帮助不同需求的访客快速找到与自己相关的内容。',role:'企业培训方向的产品与视觉设计，覆盖业务信息组织、页面结构与视觉表达，连接需求分析、信息架构、原型与视觉交付。',choices:[['信息先于装饰','以产品能力与解决方案组织内容，建立从业务价值到具体服务的阅读顺序。'],['让重点有层级','用首屏主张、分组内容和明确入口，减少多种业务信息同时竞争注意力。'],['表达保持一致','统一颜色、卡片、按钮和排版，让不同内容模块属于同一套视觉语言。']],evidence:['可访问的官网页面','产品与解决方案内容层级','完整首屏与页面模块'],takeaway:'官网的价值不只在首屏吸引力，还在于能否把复杂的产品说明组织得清楚。'},
  {title:'精培学习中心',type:'学习产品 / 界面与交互展示',headline:'把“学了多少”，转化为“接下来学什么”。',question:'课程、练习、测试和报告分散在不同任务中，学习者需要知道当前位置，也需要明确下一步。',role:'学习中心界面与交互作品展示，重点呈现班级入口、多科目学情与学习建议之间的关系。',choices:[['按任务组织导航','将导、学、练、测评分组，让使用者可以根据当前任务寻找入口。'],['进度需要上下文','把掌握度、时间基准与趋势放在一起，帮助理解一个数字意味着什么。'],['分析连接行动','从知识掌握分析延伸到提分章节与学习建议，让报告成为后续学习的入口。']],evidence:['班级中心首屏','科目切换与学情报告','知识分析与行动建议'],takeaway:'数据图表是沟通工具。设计需要把状态、原因与行动连接起来。'},
@@ -22,10 +17,8 @@ document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListen
 const practice=document.createElement('section');practice.className='senior-practice bio-section';practice.innerHTML=`<span class="senior-kicker">HOW I WORK / 设计交付方法</span><h3>把经验，沉淀成可协作的规则。</h3><p>复杂项目里，设计不仅要定义界面，还要让不同状态、不同角色和不同团队对同一件事有一致理解。</p><div class="practice-system"><header><span>01 / 系统与规范</span><h4>从一个按钮，到一套可维护的体验。</h4></header><div class="system-sample"><span>操作状态规范示例</span><div class="sample-buttons" aria-label="按钮状态视觉示例"><span>主要操作</span><span>次要操作</span><span aria-disabled="true">暂不可用</span></div><p>颜色与层级 → 组件与状态 → 业务规则 → 多端适配</p></div><ul class="practice-list"><li><strong>覆盖完整状态</strong><span>正常、加载、空白、异常、无权限，既定义界面，也定义下一步操作。</span></li><li><strong>连接业务规则</strong><span>说明字段、校验、角色与反馈，让交互表达和实际流程保持一致。</span></li><li><strong>为迭代留空间</strong><span>以组件、样式与使用说明承接变化，减少重复绘制和重复沟通。</span></li></ul></div><div class="practice-system"><header><span>02 / 协作与推进</span><h4>让方案能够被理解、实现与检查。</h4></header><ol class="delivery-steps"><li><strong>对齐问题</strong><p>与产品确认目标、用户任务和约束，明确本次要解决什么。</p></li><li><strong>验证路径</strong><p>用信息架构与关键流程讨论取舍，再推进到视觉细节。</p></li><li><strong>说明交付</strong><p>与研发对齐组件、状态、响应式行为和实现边界。</p></li><li><strong>回到现场</strong><p>走查真实页面，整理问题、反馈和下一轮迭代优先级。</p></li></ol></div><div class="practice-system"><header><span>03 / AI 与人的判断</span><h4>提高执行效率，把判断留给设计师。</h4></header><div class="ai-judgment"><div><strong>AI 辅助展开</strong><p>整理信息、探索方向、生成素材与搭建原型。</p></div><span aria-hidden="true">→</span><div><strong>设计师负责收敛</strong><p>核对业务事实、评估可用性、统一品牌表达与检查交付质量。</p></div></div><p class="practice-note">轻量页面与交互原型可独立推进；复杂权限、后端与生产服务需与专业研发协同。</p></div></section>`;
 const career=about.querySelector('.career-list').closest('.bio-section');career.before(practice);
 const growth=document.createElement('section');growth.className='bio-section career-thread';growth.innerHTML=`<span class="senior-kicker">15 YEARS / 经验的积累</span><h3>从界面表达，到完整产品体验。</h3><div><article><span>微博</span><h4>信息与社交产品</h4><p>音乐、电影等产品界面，积累信息呈现与产品改版经验。</p></article><article><span>京东 · JDC</span><h4>电商体验与视觉规范</h4><p>App、商品详情与运营活动，在多业务场景中理解一致性。</p></article><article><span>达令</span><h4>多端产品与迭代</h4><p>首页、店铺、小程序与 H5，连接视觉表达和具体使用流程。</p></article><article><span>无忧创想</span><h4>企业 SaaS 与系统建设</h4><p>企业培训、学习产品与品牌内容，持续推进从 0 到 1 和后续迭代。</p></article></div></section>`;career.before(growth);
-const toolbar=document.querySelector('.work .section-description');toolbar.textContent='先看代表案例中的设计判断，再探索完整作品档案。';
-
 const fullCaseLink='/portfolio/cases/jingpei/';
-const caseEntry=document.createElement('a');caseEntry.className='full-case-link';caseEntry.href=fullCaseLink;caseEntry.target='_blank';caseEntry.rel='noopener noreferrer';caseEntry.textContent='阅读完整案例：精培学习中心 ↗';
+const caseEntry=document.createElement('a');caseEntry.className='full-case-link';caseEntry.href=fullCaseLink;caseEntry.textContent='查看完整案例 ＋';
 section.querySelectorAll('.senior-case')[1].querySelector('.case-detail').prepend(caseEntry);
-const featured=document.createElement('a');featured.className='full-case-feature';featured.href=fullCaseLink;featured.target='_blank';featured.rel='noopener noreferrer';featured.innerHTML='<span>DEEP DIVE / 完整案例</span><strong>精培学习中心：从学情诊断到学习行动</strong><span>项目背景 · 任务路径 · 关键决策 · 页面证据 · 交付复盘 ↗</span>';section.querySelector('.senior-section-intro').after(featured);
-const archiveCard=[...grid.children].find(card=>card.querySelector('h2').textContent==='精培学习中心');if(archiveCard){const link=caseEntry.cloneNode(true);link.textContent='阅读完整设计案例 ↗';archiveCard.querySelector('.project-body').append(link)}
+const featured=document.createElement('a');featured.className='full-case-feature';featured.href=fullCaseLink;featured.innerHTML='<span>完整设计案例 / 约 8 分钟阅读</span><strong>精培学习中心：从学情诊断到学习行动</strong><span>六个章节，结合实际页面、结构图与交互状态，展开设计思路与复盘。</span><b class="case-entry-button">查看完整案例 <span aria-hidden="true">＋</span></b>';
+section.querySelector('.senior-section-intro').after(featured);

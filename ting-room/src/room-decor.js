@@ -12,7 +12,21 @@ function customize(){
  nightColor = dayColor * vec3(0.38, 0.32, 0.49);
  }
  vec3 finalColor = mix(dayColor, nightColor, uMixRatio);`);m.needsUpdate=true;});
- frames.sort((a,b)=>a.name.localeCompare(b.name)).forEach((frame,i)=>{frame.geometry.computeBoundingBox();const box=frame.geometry.boundingBox,size={x:box.max.x-box.min.x,y:box.max.y-box.min.y,z:box.max.z-box.min.z};const map=posterLoader.load('/textures/decor/sailor-moon-posters.webp');map.colorSpace=SRGBColorSpace;map.flipY=true;map.repeat.set(1/3,1);map.offset.set(i/3,0);const art=new Mesh(new PlaneGeometry(size.z*.86,size.y*.86),new MeshBasicMaterial({map,side:DoubleSide}));art.name='Sailor_Moon_Poster_'+(i+1);art.rotation.y=Math.PI/2;art.position.set(box.max.x+.008,(box.min.y+box.max.y)/2,(box.min.z+box.max.z)/2);frame.add(art);});
+ // Share the wall atlas with the three frames. The atlas itself uses flipY=false.
+ frames.sort((a,b)=>a.name.localeCompare(b.name)).forEach((frame,i)=>{
+   frame.geometry.computeBoundingBox();
+   const {min,max}=frame.geometry.boundingBox;
+   const geometry=new PlaneGeometry((max.z-min.z)*.86,(max.y-min.y)*.86);
+   const uv=geometry.attributes.uv;
+   for(let vertex=0;vertex<uv.count;vertex++){
+     uv.setXY(vertex,(uv.getX(vertex)+i)/3,1-uv.getY(vertex));
+   }
+   const art=new Mesh(geometry,new MeshBasicMaterial({map:wallPoster,side:DoubleSide}));
+   art.name='Sailor_Moon_Poster_'+(i+1);
+   art.rotation.y=Math.PI/2;
+   art.position.set(max.x+.008,(min.y+max.y)/2,(min.z+max.z)/2);
+   frame.add(art);
+ });
  if(!kirby)return;
  // The original mesh remains a transparent hit target, preserving its hover interaction.
  kirby.material=new MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false});

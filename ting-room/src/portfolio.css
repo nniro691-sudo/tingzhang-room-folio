@@ -22,10 +22,8 @@
 .project-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px 18px; padding:3px 0 18px; }
 .ting-project { min-width:0; border:1px solid var(--ting-line); border-radius:18px; overflow:hidden; background:rgba(255,255,255,.16); }
 .ting-project[hidden] { display:none; }
-.project-media { display:block; position:relative; aspect-ratio:1.65; overflow:hidden; border-bottom:1px solid var(--ting-line); background:#cbb4d6; }
-.project-media img,.project-media video { display:block; width:100%; height:100%; object-fit:cover; transition:transform .35s ease; }
-.project-media:hover img,.project-media:hover video { transform:scale(1.035); }
-.project-open { position:absolute; bottom:10px; right:10px; padding:6px 10px; border-radius:20px; background:#ead7efed; color:#49365f; font-size:11px; font-weight:600; box-shadow:0 2px 8px #49365f20; }
+.project-media { display:block; position:relative; }
+.project-open { font-weight:600; box-shadow:0 2px 8px #49365f20; }
 .project-body { padding:16px; }
 .project-body h2 { font-size:18px; font-weight:700; line-height:1.4; margin:6px 0 10px; }
 .project-body a { color:inherit; text-decoration:none; }
@@ -84,8 +82,7 @@
 .dark-theme .room-navigation button { color:#f1e8f5; }
 .dark-theme .room-navigation button:hover { background:#62416d; }
 :focus-visible { outline:3px solid #aa7bc9; outline-offset:4px; }
-.instructions { font-family:-apple-system,"PingFang SC",sans-serif; font-size:14px; letter-spacing:1px; line-height:1.8; text-align:center; }
-.loading-screen-button,.no-sound-button { font-family:"Helvetica Neue", Arial,-apple-system,"PingFang SC",sans-serif; }
+
 @media(max-width:900px) and (min-width:769px) { .project-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:768px) {
   .brand-role { font-size:7px; letter-spacing:.6px; }
@@ -100,7 +97,6 @@
   .work-filters button { padding:7px 10px; font-size:11px; }
   .project-grid { grid-template-columns:1fr; gap:18px; }
   .project-body { padding:14px; }
-  .project-media { aspect-ratio:1.6; }
   .project-body h2 { font-size:17px; }
   .about .modal-content { height:calc(100dvh - 290px); }
   .profile-intro { grid-template-columns:80px 1fr; gap:14px; align-items:start; }
@@ -120,12 +116,10 @@
   .contact-row span { font-size:10px; }
   .room-navigation { bottom:22px; }
   .room-navigation button { padding:8px 18px; }
-  .instructions { font-size:11px; }
+
 }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; } }
 
-/* Covers use each project page, retaining its header in the crop. */
-.project-media img { object-position: center top; }
 /* Chinese portfolio copy uses a complete font rather than the room's demo display fonts. */
 .project-body h2, .project-body h2 a,
 .project-body > p:not(.section-eyebrow), .project-tags span,
@@ -133,4 +127,4 @@
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
-body{font-family:-apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;font-variant-numeric:tabular-nums}.ting-brand{font-style:normal!important;font-weight:600!important;letter-spacing:-.5px!important}.host-film-caption h2{font-family:-apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif!important;font-weight:500!important}.loading-screen-button,.no-sound-button{font-style:normal;font-weight:500}
+body{font-family:-apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;font-variant-numeric:tabular-nums}.ting-brand{font-style:normal!important;font-weight:600!important;letter-spacing:-.5px!important}.host-film-caption h2{font-family:-apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif!important;font-weight:500!important}
