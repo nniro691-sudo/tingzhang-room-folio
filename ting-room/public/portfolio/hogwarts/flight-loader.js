@@ -17,27 +17,42 @@ let flightPackage = (async () => {
 
   async function read([file, size]) {
     // Count each byte once, even if a dropped connection forces a retry.
-    let best = 0;
-    for (let attempt = 0; attempt < 2; attempt++) {
+    const bytes = new Uint8Array(size);
+    let offset = 0, best = 0, etag = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
       if (failed) throw new Error('Flight loading stopped');
       const controller = new AbortController();
       active.add(controller);
       const abort = () => controller.abort();
       const deadline = setTimeout(abort, 240000);
-      let idle = setTimeout(abort, 45000);
+      let idle = setTimeout(abort, 25000 + attempt * 15000);
       try {
+        // Continue interrupted binary responses only when the server confirms
+        // this is the same file. A host without range support returns a full 200.
+        const resume = etag && offset > 0 && offset < size;
+        const headers = resume ? {Range: 'bytes=' + offset + '-', 'If-Range': etag} : {};
         const response = await fetch('./' + file, {
-          signal: controller.signal, cache: attempt ? 'reload' : 'default'
+          signal: controller.signal, headers, cache: attempt ? 'reload' : 'default'
         });
         if (!response.ok) throw new Error(file + ': HTTP ' + response.status);
+        if (response.status === 206) {
+          const range = response.headers.get('content-range');
+          if (!resume || range !== 'bytes ' + offset + '-' + (size-1) + '/' + size ||
+              response.headers.get('etag') !== etag) {
+            etag = null;
+            throw new Error('Unexpected partial response for ' + file);
+          }
+        } else {
+          offset = 0;
+          const tag = response.headers.get('etag');
+          etag = !response.headers.has('content-encoding') && tag?.startsWith('"') ? tag : null;
+        }
         const reader = response.body.getReader();
-        const bytes = new Uint8Array(size);
-        let offset = 0;
         for (;;) {
           const {done, value} = await reader.read();
           if (done) break;
           clearTimeout(idle);
-          idle = setTimeout(abort, 45000);
+          idle = setTimeout(abort, 25000 + attempt * 15000);
           bytes.set(value, offset);
           offset += value.byteLength;
           if (offset > best) {
@@ -54,7 +69,7 @@ let flightPackage = (async () => {
         return bytes;
       } catch (error) {
         abort();
-        if (attempt || failed) throw error;
+        if (attempt === 2 || failed) throw error;
         await new Promise(resolve => setTimeout(resolve, 500));
       } finally {
         clearTimeout(deadline);
