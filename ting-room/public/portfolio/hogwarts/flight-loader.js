@@ -15,7 +15,17 @@ let flightPackage = (async () => {
   const active = new Set();
   let received = 0, percent = -1, failed = false;
 
-  async function read([file, size]) {
+  // Limit the number of competing transfers on slower mobile/CDN connections.
+  const queue = [];
+  let transfers = 0;
+  async function read(file) {
+    if (transfers >= 3) await new Promise(resolve => queue.push(resolve));
+    transfers++;
+    try { return await transfer(file); }
+    finally { transfers--; queue.shift()?.(); }
+  }
+
+  async function transfer([file, size]) {
     // Count each byte once, even if a dropped connection forces a retry.
     const bytes = new Uint8Array(size);
     let offset = 0, best = 0, etag = null;
@@ -25,34 +35,38 @@ let flightPackage = (async () => {
       active.add(controller);
       const abort = () => controller.abort();
       const deadline = setTimeout(abort, 240000);
-      let idle = setTimeout(abort, 25000 + attempt * 15000);
+      let idle = setTimeout(abort, 20000 + attempt * 18000);
       try {
         // Continue interrupted binary responses only when the server confirms
         // this is the same file. A host without range support returns a full 200.
         const resume = etag && offset > 0 && offset < size;
-        const headers = resume ? {Range: 'bytes=' + offset + '-', 'If-Range': etag} : {};
-        const response = await fetch('./' + file, {
+        // GitHub Pages otherwise re-encodes .bin payloads and issues a weak ETag.
+        const headers = resume ? {Range: 'bytes=' + offset + '-', 'If-Range': etag}
+          : file.endsWith('.bin') ? {Range: 'bytes=0-'} : {};
+        const url = './' + file + (attempt && !resume ? '?retry=' + attempt : '');
+        const response = await fetch(url, {
           signal: controller.signal, headers, cache: attempt ? 'reload' : 'default'
         });
         if (!response.ok) throw new Error(file + ': HTTP ' + response.status);
         if (response.status === 206) {
           const range = response.headers.get('content-range');
-          if (!resume || range !== 'bytes ' + offset + '-' + (size-1) + '/' + size ||
-              response.headers.get('etag') !== etag) {
+          if (!resume) offset = 0;
+          if (range !== 'bytes ' + offset + '-' + (size-1) + '/' + size ||
+              (resume && response.headers.get('etag') !== etag)) {
             etag = null;
             throw new Error('Unexpected partial response for ' + file);
           }
         } else {
           offset = 0;
-          const tag = response.headers.get('etag');
-          etag = !response.headers.has('content-encoding') && tag?.startsWith('"') ? tag : null;
         }
+        const tag = response.headers.get('etag');
+        etag = !response.headers.has('content-encoding') && tag?.startsWith('"') ? tag : null;
         const reader = response.body.getReader();
         for (;;) {
           const {done, value} = await reader.read();
           if (done) break;
           clearTimeout(idle);
-          idle = setTimeout(abort, 25000 + attempt * 15000);
+          idle = setTimeout(abort, 20000 + attempt * 18000);
           bytes.set(value, offset);
           offset += value.byteLength;
           if (offset > best) {
