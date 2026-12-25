@@ -2,3 +2,26 @@
 
 /* The animated host stands beside the card; the greeting retains its avatar. */
 .room-invitation{width:320px;min-height:0}.room-invitation .invitation-label,.room-invitation h1,.room-invitation p{max-width:none}.invitation-companion{position:absolute;left:calc(100% + 8px);bottom:0;width:140px;height:255px;pointer-events:none}.invitation-companion .invitation-person{position:static;width:140px;height:255px;object-fit:contain}.room-invitation>button[data-room-action="about"]{gap:12px;padding:15px 13px;margin-top:22px}.room-invitation>button[data-room-action="about"] img{display:block;width:42px;height:48px;border-radius:9px;object-fit:cover;object-position:50% 25%;flex-shrink:0}.room-invitation>button[data-room-action="about"]>span{font-size:13px}.room-invitation>button[data-room-action="about"] b{font-size:18px}.room-invitation.collapsed{width:220px}.room-invitation.collapsed .invitation-companion{display:none}@media(max-width:600px){.room-invitation{width:min(255px,calc(100vw - 130px));padding:17px;min-height:0}.room-invitation h1{font-size:18px}.room-invitation p{font-size:9px}.invitation-companion{left:calc(100% + 2px);width:95px;height:210px}.invitation-companion .invitation-person{width:95px;height:210px}.room-invitation>button[data-room-action="about"]{gap:8px;padding:11px 9px}.room-invitation>button[data-room-action="about"] img{width:32px;height:39px}.room-invitation>button[data-room-action="about"]>span{font-size:11px}.room-invitation>button[data-room-action="about"] b{font-size:15px}.room-invitation.collapsed{width:220px}}
+
+.invitation-companion img.invitation-person {
+  position: absolute;
+  inset: 0;
+  object-position: center;
+  border-radius: 0;
+}
+.invitation-companion img[hidden], .invitation-play[hidden] { display: none; }
+.invitation-play {
+  position: absolute;
+  bottom: -1.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 1px solid var(--ting-line);
+  border-radius: 20px;
+  background: var(--ting-paper);
+  color: var(--ting-ink);
+  white-space: nowrap;
+  font: 11px/1.6 -apple-system, sans-serif;
+  padding: 3px 10px;
+  pointer-events: auto;
+  cursor: pointer;
+}
